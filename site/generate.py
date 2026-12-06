@@ -143,6 +143,16 @@ REPORTS = [
         "results_week": 11,
         "playoff_odds": True,
     },
+    {
+        "path": ROOT / "reports" / "week_12_report.txt",
+        "output": "week-12.html",
+        "nav_label": "Week 12",
+        "period_label": "Week 12",
+        "matchup_week": 13,
+        "matchup_label": "week 13",
+        "results_week": 12,
+        "playoff_odds": True,
+    },
 ]
 
 # Sleeper usernames don't reveal the manager's first name (or vice versa) -
