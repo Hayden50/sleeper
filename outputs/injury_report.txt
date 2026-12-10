@@ -1,78 +1,71 @@
 FANTASY LEAGUE INJURY REPORT
-90 rostered players carrying a current Sleeper injury_status (snapshot as of the latest player-catalog refresh).
+86 rostered players carrying a current Sleeper injury_status (snapshot as of the latest player-catalog refresh).
 
-=== OUT (9) ===
+=== OUT (6) ===
   PLAYER                   POS  NFL  FANTASY TEAM         STATUS       INJURY               PRACTICE
 ----------------------------------------------------------------------------------------------------
-  Adam Randall             RB   BAL  HaydenR50            Out          Coach's Decision     
-  Seth McGowan             RB   IND  HaydenR50            Out          Hamstring            
-  Brock Bowers             TE   LV   Jsiegel1120          Out          Ankle                
+  Jake Ferguson            TE   DAL  HaydenR50            Out          Knee                 
   Drake Maye               QB   NE   Jsiegel1120          Out          Ankle                
-  Omar Cooper Jr.          WR   NYJ  chandlerpittman      Out          Ankle                
+  Carson Beck              QB   ARI  cjyarbrough          Out          Back                 
+      note: Spasms
   Tyler Shough             QB   NO   dhunt2001            Out          Shoulder - AC Joint  
   Antonio Williams         WR   WAS  jessegeorge21        Out          Knee - Meniscus      
       note: Surgery
   Colston Loveland         TE   CHI  jlgreen              Out          Knee                 
-  Elijah Sarratt           WR   BAL  mwalter05            Out          Coach's Decision     
 
-=== DOUBTFUL (3) ===
+=== DOUBTFUL (1) ===
   PLAYER                   POS  NFL  FANTASY TEAM         STATUS       INJURY               PRACTICE
 ----------------------------------------------------------------------------------------------------
-  Dallas Goedert           TE   PHI  chandlerpittman      Doubtful     Shoulder             
-  Carson Beck              QB   ARI  cjyarbrough          Doubtful     Back                 
-      note: Spasms
-  Kimani Vidal             RB   LAC  jessegeorge21        Doubtful     Knee                 
+  Kimani Vidal             RB   LAC  jessegeorge21        Doubtful     Knee - MCL           
+      note: Sprain
 
-=== QUESTIONABLE (41) ===
+=== QUESTIONABLE (38) ===
   PLAYER                   POS  NFL  FANTASY TEAM         STATUS       INJURY               PRACTICE
 ----------------------------------------------------------------------------------------------------
   Jahan Dotson             WR   ATL  CharMcNabb           Questionable Hamstring            
-  Jordan Addison           WR   MIN  CharMcNabb           Questionable Thumb                
-      note: Surgery
-  Justin Herbert           QB   LAC  CharMcNabb           Questionable Concussion           
-  Saquon Barkley           RB   PHI  CharMcNabb           Questionable Neck                 
-      note: Stinger
-  Tyreek Hill              WR   FA   CharMcNabb           Questionable Knee - ACL           
-      note: Surgery
+  Javonte Williams         RB   DAL  CharMcNabb           Questionable Ankle                
+  Rico Dowdle              RB   PIT  CharMcNabb           Questionable Concussion           
+  Jahmyr Gibbs             RB   DET  FredJHCJ09           Questionable Ankle                
   Mike Evans               WR   SF   FredJHCJ09           Questionable Achilles             
+      note: Tendinitis
   Tee Higgins              WR   CIN  FredJHCJ09           Questionable Hamstring            
   Deebo Samuel Sr.         WR   SF   HaydenR50            Questionable Shoulder             
-  Harold Fannin Jr.        TE   CLE  HaydenR50            Questionable Concussion           
-  Jake Ferguson            TE   DAL  HaydenR50            Questionable Knee                 
-  Keaton Mitchell          RB   LAC  HaydenR50            Questionable Knee                 
-  Tre' Harris              WR   LAC  HaydenR50            Questionable Arm                  
-  Christian Watson         WR   GB   Jsiegel1120          Questionable Concussion           
+      note: Soreness
+  Harold Fannin Jr.        TE   CLE  HaydenR50            Questionable Groin                
+  Seth McGowan             RB   IND  HaydenR50            Questionable Hamstring            
+  Tre' Harris              WR   LAC  HaydenR50            Questionable Back                 
+  Brock Bowers             TE   LV   Jsiegel1120          Questionable Ankle                
+  Christian Watson         WR   GB   Jsiegel1120          Questionable Ribs                 
   Josh Jacobs              RB   GB   Jsiegel1120          Questionable Finger               
-      note: Surgery
-  Juwan Johnson            TE   NO   Jsiegel1120          Questionable Hamstring            
-  Greg Dulcich             TE   MIA  Theowgs10            Questionable Knee                 
-  Jakobi Meyers            WR   JAX  Theowgs10            Questionable Ankle                
-  Mack Hollins             WR   NE   Theowgs10            Questionable Ankle                
+      note: Fracture
+  Zachariah Branch         WR   ATL  Jsiegel1120          Questionable Hamstring            
+  Tank Dell                WR   HOU  Theowgs10            Questionable Shoulder             
   Bhayshul Tuten           RB   JAX  chandlerpittman      Questionable Ankle                
+  CeeDee Lamb              WR   DAL  chandlerpittman      Questionable Ankle                
+  Dallas Goedert           TE   PHI  chandlerpittman      Questionable Shoulder             
   Darren Waller            TE   CAR  chandlerpittman      Questionable Knee                 
-  Austin Ekeler            RB   WAS  cjyarbrough          Questionable Knee                 
-  Brenen Thompson          WR   LAC  cjyarbrough          Questionable Hamstring            
-  Jameis Winston           QB   NYG  cjyarbrough          Questionable Hamstring            
-  Marvin Harrison Jr.      WR   HOU  cjyarbrough          Questionable Hamstring            
+  Kyle Pitts Sr.           TE   ATL  cjyarbrough          Questionable Foot                 
   Ollie Gordon II          RB   MIA  cjyarbrough          Questionable Ankle                
   Cam Skattebo             RB   NYG  currancmm            Questionable Calf                 
+  Jayden Daniels           QB   WAS  currancmm            Questionable Ankle                
+      note: Sprain
   Jerry Jeudy              WR   CLE  currancmm            Questionable Hip                  
   Brenton Strange          TE   JAX  dhunt2001            Questionable Concussion           
-  Carnell Tate             WR   TEN  dhunt2001            Questionable Shoulder             
   Denzel Boston            WR   CLE  dhunt2001            Questionable Quadriceps           
   KC Concepcion Jr.        WR   CLE  dhunt2001            Questionable Hamstring            
   Malik Nabers             WR   NYG  dhunt2001            Questionable Heel                 
-  Brock Purdy              QB   SF   jessegeorge21        Questionable Ankle                
+  Quinshon Judkins         RB   CLE  dhunt2001            Questionable Concussion           
+  Chris Godwin Jr.         WR   TB   jessegeorge21        Questionable Shoulder             
   Mac Jones                QB   SF   jessegeorge21        Questionable Ankle                
-  David Montgomery         RB   HOU  jlgreen              Questionable Foot                 
-  Chimere Dike             WR   TEN  mwalter05            Questionable Shoulder             
   Joe Burrow               QB   CIN  mwalter05            Questionable Ankle                
   Kayshon Boutte           WR   HOU  mwalter05            Questionable Hip                  
   Matthew Golden           WR   GB   mwalter05            Questionable Ankle                
   Parker Washington        WR   JAX  mwalter05            Questionable Shoulder             
-  DeVonta Smith            WR   PHI  scottwilliamson2152  Questionable Back                 
+  D'Andre Swift            RB   CHI  scottwilliamson2152  Questionable Knee                 
+  DeVonta Smith            WR   PHI  scottwilliamson2152  Questionable Lower Back           
+  Kyren Williams           RB   LAR  scottwilliamson2152  Questionable Toe                  
 
-=== IR (37) ===
+=== IR (40) ===
   PLAYER                   POS  NFL  FANTASY TEAM         STATUS       INJURY               PRACTICE
 ----------------------------------------------------------------------------------------------------
   Demond Claiborne         RB   MIN  CharMcNabb           IR           Knee                 
@@ -82,11 +75,12 @@ FANTASY LEAGUE INJURY REPORT
       note: Surgery
   Jaylin Noel              WR   HOU  FredJHCJ09           IR           Toe                  
       note: Sprain
-  RJ Harvey                RB   DEN  FredJHCJ09           IR           Knee                 
   Terry McLaurin           WR   WAS  FredJHCJ09           IR           Knee                 
       note: Surgery
   Wan'Dale Robinson        WR   TEN  FredJHCJ09           IR           Ankle                
   Deshaun Watson           QB   CLE  Jsiegel1120          IR           Knee - ACL           
+      note: Surgery
+  Jadarian Price           RB   SEA  Jsiegel1120          IR           Knee - ACL           
       note: Surgery
   Tank Bigsby              RB   PHI  Jsiegel1120          IR           Abdomen              
       note: Surgery
@@ -96,6 +90,8 @@ FANTASY LEAGUE INJURY REPORT
   Jayden Higgins           WR   HOU  chandlerpittman      IR           Knee - ACL           
       note: Surgery
   Malik Willis             QB   MIA  chandlerpittman      IR           Groin                
+  Michael Penix Jr.        QB   ATL  chandlerpittman      IR           Shoulder             
+  Brenen Thompson          WR   LAC  cjyarbrough          IR           Hamstring            
   Jaxson Dart              QB   NYG  cjyarbrough          IR           Knee - Meniscus      
       note: Surgery
   Kendrick Bourne          WR   ARI  cjyarbrough          IR           Lower Leg            
@@ -103,8 +99,9 @@ FANTASY LEAGUE INJURY REPORT
   Chris Brazzell II        WR   CAR  currancmm            IR           Knee                 
   De'Von Achane            RB   MIA  currancmm            IR           Knee - ACL           
       note: Surgery
-  Romeo Doubs              WR   NE   currancmm            IR           Shoulder             
   Dontayvion Wicks         WR   PHI  dhunt2001            IR           Ankle                
+  Drew Lock                QB   SEA  dhunt2001            IR           Elbow                
+      note: Tendinitis
   Jalen Hurts              QB   PHI  dhunt2001            IR           Calf                 
   Tyjae Spears             RB   TEN  dhunt2001            IR           Knee                 
   De'Zhaun Stribling       WR   SF   jessegeorge21        IR           Ankle                
@@ -120,8 +117,8 @@ FANTASY LEAGUE INJURY REPORT
   Cole Kmet                TE   CHI  jlgreen              IR           Knee                 
   Davante Adams            WR   LAR  jlgreen              IR           Hamstring            
       note: Surgery
-  Jalen McMillan           WR   TB   mwalter05            IR           Knee - PCL           
-      note: Sprain
+  David Montgomery         RB   HOU  jlgreen              IR           Foot                 
+  Chimere Dike             WR   TEN  mwalter05            IR           Shoulder             
   Tyrone Tracy Jr.         RB   NYG  mwalter05            IR           Hamstring            
       note: Strain
   A.J. Brown               WR   NE   nathanmedley2153     IR           Hamstring            
@@ -133,81 +130,82 @@ FANTASY LEAGUE INJURY REPORT
   Lamar Jackson            QB   BAL  scottwilliamson2152  IR           Thumb                
       note: Surgery
 
+=== SUS (1) ===
+  PLAYER                   POS  NFL  FANTASY TEAM         STATUS       INJURY               PRACTICE
+----------------------------------------------------------------------------------------------------
+  Tyreek Hill              WR   FA   CharMcNabb           Sus          Suspension           
+
 PER FANTASY TEAM
-  CharMcNabb (8):
+  CharMcNabb (7):
     Jahan Dotson             WR   Questionable Hamstring
-    Jordan Addison           WR   Questionable Thumb
-    Justin Herbert           QB   Questionable Concussion
-    Saquon Barkley           RB   Questionable Neck
-    Tyreek Hill              WR   Questionable Knee - ACL
+    Javonte Williams         RB   Questionable Ankle
+    Rico Dowdle              RB   Questionable Concussion
     Demond Claiborne         RB   IR           Knee
     Jayden Reed              WR   IR           Neck
     Tyquan Thornton          WR   IR           Ankle
+    Tyreek Hill              WR   Sus          Suspension
   FredJHCJ09 (6):
+    Jahmyr Gibbs             RB   Questionable Ankle
     Mike Evans               WR   Questionable Achilles
     Tee Higgins              WR   Questionable Hamstring
     Jaylin Noel              WR   IR           Toe
-    RJ Harvey                RB   IR           Knee
     Terry McLaurin           WR   IR           Knee
     Wan'Dale Robinson        WR   IR           Ankle
-  HaydenR50 (7):
-    Adam Randall             RB   Out          Coach's Decision
-    Seth McGowan             RB   Out          Hamstring
+  HaydenR50 (5):
+    Jake Ferguson            TE   Out          Knee
     Deebo Samuel Sr.         WR   Questionable Shoulder
-    Harold Fannin Jr.        TE   Questionable Concussion
-    Jake Ferguson            TE   Questionable Knee
-    Keaton Mitchell          RB   Questionable Knee
-    Tre' Harris              WR   Questionable Arm
-  Jsiegel1120 (7):
-    Brock Bowers             TE   Out          Ankle
+    Harold Fannin Jr.        TE   Questionable Groin
+    Seth McGowan             RB   Questionable Hamstring
+    Tre' Harris              WR   Questionable Back
+  Jsiegel1120 (8):
     Drake Maye               QB   Out          Ankle
-    Christian Watson         WR   Questionable Concussion
+    Brock Bowers             TE   Questionable Ankle
+    Christian Watson         WR   Questionable Ribs
     Josh Jacobs              RB   Questionable Finger
-    Juwan Johnson            TE   Questionable Hamstring
+    Zachariah Branch         WR   Questionable Hamstring
     Deshaun Watson           QB   IR           Knee - ACL
+    Jadarian Price           RB   IR           Knee - ACL
     Tank Bigsby              RB   IR           Abdomen
-  Theowgs10 (5):
-    Greg Dulcich             TE   Questionable Knee
-    Jakobi Meyers            WR   Questionable Ankle
-    Mack Hollins             WR   Questionable Ankle
+  Theowgs10 (3):
+    Tank Dell                WR   Questionable Shoulder
     Kenny Gainwell           RB   IR           Shoulder
     Puka Nacua               WR   IR           Knee - MCL
-  chandlerpittman (6):
-    Omar Cooper Jr.          WR   Out          Ankle
-    Dallas Goedert           TE   Doubtful     Shoulder
+  chandlerpittman (7):
     Bhayshul Tuten           RB   Questionable Ankle
+    CeeDee Lamb              WR   Questionable Ankle
+    Dallas Goedert           TE   Questionable Shoulder
     Darren Waller            TE   Questionable Knee
     Jayden Higgins           WR   IR           Knee - ACL
     Malik Willis             QB   IR           Groin
-  cjyarbrough (8):
-    Carson Beck              QB   Doubtful     Back
-    Austin Ekeler            RB   Questionable Knee
-    Brenen Thompson          WR   Questionable Hamstring
-    Jameis Winston           QB   Questionable Hamstring
-    Marvin Harrison Jr.      WR   Questionable Hamstring
+    Michael Penix Jr.        QB   IR           Shoulder
+  cjyarbrough (6):
+    Carson Beck              QB   Out          Back
+    Kyle Pitts Sr.           TE   Questionable Foot
     Ollie Gordon II          RB   Questionable Ankle
+    Brenen Thompson          WR   IR           Hamstring
     Jaxson Dart              QB   IR           Knee - Meniscus
     Kendrick Bourne          WR   IR           Lower Leg
   currancmm (5):
     Cam Skattebo             RB   Questionable Calf
+    Jayden Daniels           QB   Questionable Ankle
     Jerry Jeudy              WR   Questionable Hip
     Chris Brazzell II        WR   IR           Knee
     De'Von Achane            RB   IR           Knee - ACL
-    Romeo Doubs              WR   IR           Shoulder
-  dhunt2001 (9):
+  dhunt2001 (10):
     Tyler Shough             QB   Out          Shoulder - AC Joint
     Brenton Strange          TE   Questionable Concussion
-    Carnell Tate             WR   Questionable Shoulder
     Denzel Boston            WR   Questionable Quadriceps
     KC Concepcion Jr.        WR   Questionable Hamstring
     Malik Nabers             WR   Questionable Heel
+    Quinshon Judkins         RB   Questionable Concussion
     Dontayvion Wicks         WR   IR           Ankle
+    Drew Lock                QB   IR           Elbow
     Jalen Hurts              QB   IR           Calf
     Tyjae Spears             RB   IR           Knee
   jessegeorge21 (9):
     Antonio Williams         WR   Out          Knee - Meniscus
-    Kimani Vidal             RB   Doubtful     Knee
-    Brock Purdy              QB   Questionable Ankle
+    Kimani Vidal             RB   Doubtful     Knee - MCL
+    Chris Godwin Jr.         WR   Questionable Shoulder
     Mac Jones                QB   Questionable Ankle
     De'Zhaun Stribling       WR   IR           Ankle
     Isiah Pacheco            RB   IR           Back
@@ -216,25 +214,25 @@ PER FANTASY TEAM
     Terrance Ferguson        TE   IR           Ankle
   jlgreen (5):
     Colston Loveland         TE   Out          Knee
-    David Montgomery         RB   Questionable Foot
     Alec Pierce              WR   IR           Heel
     Cole Kmet                TE   IR           Knee
     Davante Adams            WR   IR           Hamstring
-  mwalter05 (8):
-    Elijah Sarratt           WR   Out          Coach's Decision
-    Chimere Dike             WR   Questionable Shoulder
+    David Montgomery         RB   IR           Foot
+  mwalter05 (6):
     Joe Burrow               QB   Questionable Ankle
     Kayshon Boutte           WR   Questionable Hip
     Matthew Golden           WR   Questionable Ankle
     Parker Washington        WR   Questionable Shoulder
-    Jalen McMillan           WR   IR           Knee - PCL
+    Chimere Dike             WR   IR           Shoulder
     Tyrone Tracy Jr.         RB   IR           Hamstring
   nathanmedley2153 (4):
     A.J. Brown               WR   IR           Hamstring
     Michael Wilson           WR   IR           Neck
     Ricky Pearsall           WR   IR           Knee - PCL
     TreVeyon Henderson       RB   IR           Illness
-  scottwilliamson2152 (3):
-    DeVonta Smith            WR   Questionable Back
+  scottwilliamson2152 (5):
+    D'Andre Swift            RB   Questionable Knee
+    DeVonta Smith            WR   Questionable Lower Back
+    Kyren Williams           RB   Questionable Toe
     Brian Robinson Jr.       RB   IR           Hamstring
     Lamar Jackson            QB   IR           Thumb

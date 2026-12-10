@@ -1,0 +1,113 @@
+POWER RANKINGS
+
+==== Champions ====
+
+1. Brett
+    The 1 seed is locked, so the only thing left for LeGibbs to play for is the title. The funny thing is that even at 12-1 with the most PF in the league by over 150 points,
+    the simulations only give Brett a 48% chance to win the whole thing. It just shows that winning two straight games against good teams is not easy. With the trades that took place a couple of weeks ago,
+    the bench is still very strong (Pat Bryant put up 31.5 sitting behind DJ Moore's 7.5 last week), so depth is not the issue, but picking the right guys in the right week is a challenge that most teams 
+    don't get the opportunity to worry about. The biggest concern going forward for the playoffs is that Gibbs is questionable with an ankle and Evans is questionable with an Achilles. If Gibbs is out for
+    a playoff game, that's a huge issue.
+
+
+2. Jacob
+    Last week I said a win over Matt locks the bye, and Cookie Wookies won 129.90 to 118.22. That locked the 2 seed and extended the win streak to 8. At this point
+    the playoff picture has been pretty clear about who the two best teams are: the most likely title game is Brett vs. Jacob (40% of the simulations), and Jacob has the 2nd-best title
+    odds at 23%. The bigger story for this week is that Cookie Wookies have nothing left to play for and still get to decide Siegel's season. A Jacob win means Goober McGee's
+    playoff hopes are in the hands of Matt and Scott. We'll be watching closely to make sure there isn't any commissioner funny business going on.
+
+
+===== Solid Playoff Teams ======
+
+3. Chandler
+    Chandler beat Caleb 139.78 to 92.56 and clinched a playoff spot. Rome Odunze (29.9) and Josh Allen (21.7) led the way. Chandler's biggest management issue is in the superflex spot. He started
+    Michael Penix, who scored 0.0 when there were obviously plenty of better options on the bench. Penix is now responsible for -1.9 and 0.0 in two of Chandler's starts this season. Moving forward, 
+    these results only matter for seeding. A win over Brett locks the 3 seed. A loss opens the door for Caleb (with a win) or Matt (who has 18.68 more PF) to jump ahead, so Chandler ends up 5th in about a quarter of the
+    simulations. At 10% title odds Chandler is the best of the "long shot" odds, especially with Hubbard capable of a huge game. CeeDee Lamb being questionable with an ankle is what I'd be stressed about.
+
+
+4. Matt
+    Golden Showers' five-game win streak ended against Jacob, and suddenly the 3rd-highest-scoring team over the whole season is the only one in this tier that hasn't clinched.
+    The good news for Matt is that the route is simple: beat Theo and you're in - possibly as high as the 3 seed if Chandler and Caleb both lose. Lose, and Matt needs Jacob to 
+    beat Siegel. Overall that's an 89% chance, but it drops to 61% with a loss. Matt needs to hope that the rain forecasted in Cincinnati on Sunday misses the stadium so that Burrow can 
+    return to form and he can carry the team to a postseason spot. Assuming Matt gets in, the team is basically even with Chandler for 3rd-best title odds (10%).
+
+
+5. Caleb
+    Pitts and Giggles got blown out 139.78 to 92.56 by Chandler, and clinched a playoff spot anyway, because Matt, Siegel, and Scott all lost too. Good thinking by management to let the guys
+    rest early and walk into the postseason anyway. This has been Caleb's whole season in one week: the PF (7th) and all-play record have said all year that this team is a little lucky,
+    and it keeps not mattering. The concern is what happens now that it's single elimination. Caleb has the lowest title odds of any clinched team (4%), and the 2nd-highest week-to-week
+    swing in scoring in the league (31.3 standard deviation), so this team can put up 150 or 90 against anyone. Maybe that's what you want in a low-odds playoff team, but we'll have to wait
+    and see how it ends up working out.
+
+
+===== Outside Looking In ======
+
+6. Theo
+    Two weeks ago I called this a toilet bowl team. Since then Theo has won two straight, and the 134.5 average over the last three weeks is 2nd in the league behind only Brett.
+    Last week was a 123.46 to 115.32 win over Curran that left a lot on the bench: Keenan Allen (22.9) and newly picked-up Harrison Wallace III (21.4) sat while Jalen Coker started and
+    put up 2.0. The route is the cleanest one in the league for a postseason berth. Beat Matt and Theo is in, but lose and it's over. The simulations I'm using put Theo at 29% because 
+    they use full-season scoring, but realistically it's about the Sleeper odds of 47%, which isn't that bad based on how the season was going so far. If he does lose, odds are high he'll
+    be in the 8th spot and have a first-round matchup against Hayden.
+
+
+7. Siegel
+    This might be the worst loss of the season for anyone. Goober McGee lost 107.60 to 103.70 to the GBGs, who started Jalon Daniels at QB and got 0.0 out of him. Siegel had the worst lineup
+    in the league again (71% efficiency). Stefon Diggs started in the superflex and scored 6.0 while Shedeur Sanders (21.9) and Spencer Rattler (13.1) sat, and Juwan Johnson started at tight end
+    for 1.3 with Marlin Klein (9.2) on the bench, which is the exact same mistake from week 11. The optimal lineup would have scored 145.96. It's ironic that the league manager would be the one that
+    might miss the playoffs strictly due to management errors. Even with all of this, the route is still pretty good on paper: beat Jacob and Siegel is in. Lose, and Siegel needs Matt to beat Theo, 
+    plus either a Scott loss or outscoring Scott by more than 4.02 points to win the PF tiebreak. The "beat Jacob" side of the coin is definitely simpler, but Jacob is on an 8-game win streak, so it 
+    won't be easy.
+
+
+8. Scott
+    Scott needed a win over Nathan last week and instead put up 80.58, the lowest score of the week. Kyren Williams (2.5), Swift (3.5), and JSN (5.2) all disappeared at the same time,
+    which is a tough way to go out. That's five losses in the last six weeks for a team that was a Champions-tier squad, power ranked #2 in week 7. There is still a route to the playoffs, but 
+    it's the narrowest one left. Scott needs to beat Darren (should be easy), Matt needs to beat Theo, and Jacob needs to beat Siegel. Then it comes down to PF. Scott has a 4.02-point lead on 
+    Siegel, so as long as Siegel doesn't outscore Scott by more than that, Scott is in. All of that together comes out to 26%, which isn't so bad for such a multi-leg angle.
+
+
+====== Meh =======
+
+9. Curran
+    Four straight losses, and the Washington Falcons have now gone from 5-4 to 5-8. Jayden Daniels put up 0.4 and is now hurt, and Dak put up 7.8, which is about as bad as a superflex team's QB room
+    can do in one week. It's been a really unlucky season (2nd-most points against, just 0.02 behind Jesse). The goal now is the toilet bowl, and Curran is in decent shape there with only a 3.5% chance 
+    of finishing last. The most likely first-round opponent is Charles, who has been struggling recently and just got moved to a lower tier.
+
+
+10. Nathan
+    The Meddlers played spoiler perfectly, beating Scott 93.94 to 80.58 with 98% lineup efficiency. That's 3 wins in the last 5 weeks, and Nathan moves back above Charles. The playoffs 
+    aren't happening, so what matters now is the toilet bowl. Nathan is most likely the 9 seed there (63%), which sets up a first-round game against the GBGs. The stats give Nathan a 6% chance 
+    of finishing last. Week 14 is against Jesse, which is important because a win and some other things happening could push him up to the 8th seed, which means he would face Hayden instead. Looking
+    at the last few weeks, I'm not sure that's even an improvement with Darren's team struggling so much with injuries.
+
+
+
+===== Future Dynasty / Rebuilders =====
+
+11. Charles
+    Saquon My Balls lost 145.38 to 107.76 to Brett. There's no shame in that, but it does put the team at the same record as Darren on the year. Charbonnet (26.5) and Saquon (23.8) did a good job, 
+    but Pittman (4.9), Addison (6.1), and Herbert (5.0) didn't. Charles has a 10% chance of finishing last, which is the 4th-highest. The 111.8 season average is also the lowest of anyone outside the bottom three, so
+    this team is beatable by anyone in that bracket. With these stats, it's clear that Charles might feel more comfortable in the Future Dynasty / Rebuilders tier, so he's getting pulled down. Week 14 against Hayden 
+    doesn't change seeding for Hayden, but it could for Charles, so it's still important for toilet bowl odds.
+
+
+12. Darren
+    The GBGs broke a five-game losing streak by beating Siegel 107.60 to 103.70 in an awesome comeback, and did it while starting Jalon Daniels at QB for 0.0. Carnell Tate (30.7), KC Concepcion (17.4), and AJ Barner
+    (16.6) carried it, and the 96% efficiency was one of the best in the league. Last week I said the QB situation would be a real problem come toilet bowl time. Darren probably only realized this after I pointed it out, because
+    the GBGs then picked up both Drew Lock and Andy Dalton this week. That's not exactly a franchise QB room, but it should hopefully produce more than 0.0. That matters, because the GBGs are 3rd-most likely to finish last (16%).
+    Before we think about the toilet bowl, there's one more regular season spoiler game to be played. A win over Scott ends Scott's season.
+
+
+13. Hayden
+    The biggest game of the season went the right way. Team HaydenR50 beat Purdy Neat 99.80 to 93.54, and most importantly, Samaje Perine (5.7) beat MarShawn Lloyd (0.0) in the
+    RB2 battle everyone was watching. Justin Jefferson put up 40.9, which pretty much carried the entire squad to the win. That's three wins in the last four weeks. Even with the 
+    hot streak, the simulations give Hayden a 20% chance to be last again, 2nd-highest in the league. Hayden is locked into the 13 seed, and the first-round opponent will be the 
+    8 seed, most likely Theo (51%).
+
+
+14. Jesse
+    Purdy Neat lost the battle for 13th, and is now locked into the 14 seed. Looking at the possible toilet bowl matchups, it's actually pretty bad to be 14th instead of 13th. The 7th seed opponent will 
+    be either Scott, Siegel, Theo, or Matt. None of these except MAYBE Theo is a winnable matchup for Purdy Neat. At a 41% chance to finish last, Jesse is the clear favorite to be
+    next year's weekend reporter. The good news is that Jesse has been here before. Last year when Jesse beat Hayden in the toilet bowl final to avoid last place, he hadn't won a single game all season
+    up to that point. And of course, the other good news is that Jesse still owns Hayden's 2027 1st, so the future is bright no matter how the next three weeks go.

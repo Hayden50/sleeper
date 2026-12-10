@@ -34,12 +34,10 @@ def _pairs(matchups: list[dict]) -> list[list[dict]]:
     return [v for v in by_matchup.values() if len(v) == 2]
 
 
-def simulate(matchups_for, rosters: list[dict], league: dict, through_week: int) -> dict[int, dict]:
-    """roster_id -> {"win": (playoff_pct, bye_pct), "loss": (...), "all": (...),
-    "p_win": pct} for the week after `through_week`."""
-    settings = league["settings"]
-    last_reg_week = settings["playoff_week_start"] - 1
-    playoff_teams = settings["playoff_teams"]
+def _season_state(matchups_for, rosters: list[dict], league: dict, through_week: int):
+    """Wins, PF, and the per-team scoring model (season mean / sample stdev)
+    through `through_week`, plus the remaining regular-season schedule."""
+    last_reg_week = league["settings"]["playoff_week_start"] - 1
     rids = [r["roster_id"] for r in rosters]
 
     wins = {r: 0 for r in rids}
@@ -58,6 +56,14 @@ def simulate(matchups_for, rosters: list[dict], league: dict, through_week: int)
         [(a["roster_id"], b["roster_id"]) for a, b in _pairs(matchups_for(week))]
         for week in range(through_week + 1, last_reg_week + 1)
     ]
+    return rids, wins, pf, mu, sd, schedule
+
+
+def simulate(matchups_for, rosters: list[dict], league: dict, through_week: int) -> dict[int, dict]:
+    """roster_id -> {"win": (playoff_pct, bye_pct), "loss": (...), "all": (...),
+    "p_win": pct} for the week after `through_week`."""
+    playoff_teams = league["settings"]["playoff_teams"]
+    rids, wins, pf, mu, sd, schedule = _season_state(matchups_for, rosters, league, through_week)
     if not schedule:
         return {}
 
@@ -191,4 +197,149 @@ def render_playoff_odds_section(
       <div class="odds-grid">{"".join(cards)}</div>
       {long_html}
       {out_html}
+    </section>"""
+
+
+# --------------------------------------------------------------------------
+# Full postseason: the rest of the regular season, then both brackets.
+#
+# Bracket rules match how Sleeper ran this league in 2025 (checked against
+# that season's winners_bracket / losers_bracket):
+# - Winners bracket: seeds 1-2 get byes, round 1 is 3v6 and 4v5, then it
+#   reseeds - the 1 seed plays the lowest remaining seed.
+# - Toilet bowl: every non-playoff team, seeded worst-first (worst record is
+#   toilet seed 1). Round 1 is 1v8, 2v7, 3v6, 4v5 and the LOSER advances;
+#   it reseeds the same way, and whoever loses all three finishes last.
+
+
+def _play(rng, mu, sd, a, b):
+    """(winner, loser) of one simulated game."""
+    return (a, b) if rng.gauss(mu[a], sd[a]) > rng.gauss(mu[b], sd[b]) else (b, a)
+
+
+def simulate_postseason(matchups_for, rosters: list[dict], league: dict, through_week: int) -> dict[int, dict]:
+    """roster_id -> {"playoffs", "bye", "final", "champ", "last"} (percents)
+    plus "seeds" ({seed: pct}), simulating every remaining regular-season
+    week and then both brackets."""
+    playoff_teams = league["settings"]["playoff_teams"]
+    rids, wins, pf, mu, sd, schedule = _season_state(matchups_for, rosters, league, through_week)
+    if playoff_teams != 6 or len(rids) - playoff_teams != 8:
+        return {}  # the bracket shapes below are specific to a 6 + 8 split
+
+    rng = random.Random(SEED)
+    keys = ("playoffs", "bye", "final", "champ", "last")
+    counts = {r: dict.fromkeys(keys, 0) for r in rids}
+    seed_counts = {r: {} for r in rids}
+
+    for _ in range(SIMULATIONS):
+        w, p = dict(wins), dict(pf)
+        for week in schedule:
+            s = {r: rng.gauss(mu[r], sd[r]) for r in rids}
+            for r in rids:
+                p[r] += s[r]
+            for i, j in week:
+                w[i if s[i] > s[j] else j] += 1
+        order = sorted(rids, key=lambda r: (w[r], p[r]), reverse=True)
+        seed = {r: pos + 1 for pos, r in enumerate(order)}
+        for r in rids:
+            seed_counts[r][seed[r]] = seed_counts[r].get(seed[r], 0) + 1
+        for r in order[:playoff_teams]:
+            counts[r]["playoffs"] += 1
+        for r in order[:BYE_SPOTS]:
+            counts[r]["bye"] += 1
+
+        # Winners bracket
+        s1, s2, s3, s4, s5, s6 = order[:6]
+        alive = sorted([_play(rng, mu, sd, s3, s6)[0], _play(rng, mu, sd, s4, s5)[0]], key=seed.get)
+        f1 = _play(rng, mu, sd, s1, alive[1])[0]
+        f2 = _play(rng, mu, sd, s2, alive[0])[0]
+        counts[f1]["final"] += 1
+        counts[f2]["final"] += 1
+        counts[_play(rng, mu, sd, f1, f2)[0]]["champ"] += 1
+
+        # Toilet bowl (losers advance)
+        tb = order[playoff_teams:][::-1]
+        while len(tb) > 1:
+            tb = [_play(rng, mu, sd, tb[i], tb[-1 - i])[1] for i in range(len(tb) // 2)]
+            tb.sort(key=lambda r: -seed[r])  # reseed: worst team stays toilet seed 1
+        counts[tb[0]]["last"] += 1
+
+    return {
+        r: {
+            **{k: 100 * v / SIMULATIONS for k, v in counts[r].items()},
+            "seeds": {s: 100 * n / SIMULATIONS for s, n in sorted(seed_counts[r].items())},
+        }
+        for r in rids
+    }
+
+
+def _seed_range(seeds: dict[int, float]) -> str:
+    """'Locked 1 seed', or the range of seeds that show up >=1% of the time."""
+    likely = [s for s, pct in seeds.items() if pct >= 1]
+    if len(likely) == 1:
+        return f"Locked {likely[0]} seed"
+    return f"Seed {min(likely)}–{max(likely)}"
+
+
+def _postseason_row(info: dict, nickname: str, meta: str, pct: float, sub: str = "") -> str:
+    return (
+        '<div class="post-row">'
+        f'{render_avatar(info.get("avatar_url"), nickname, "avatar-sm")}'
+        '<div class="post-row-id">'
+        f'<span class="odds-card-name">{esc(nickname)}</span>'
+        f'<span class="odds-card-meta">{esc(meta)}</span>'
+        '</div>'
+        '<div class="post-row-stat">'
+        f'<span class="post-row-pct">{_fmt(pct)}</span>'
+        f'<div class="odds-bar"><span style="width:{max(0.0, min(100.0, pct)):.1f}%"></span></div>'
+        + (f'<span class="post-row-sub">{esc(sub)}</span>' if sub else "")
+        + '</div></div>'
+    )
+
+
+def render_postseason_section(odds: dict[int, dict], team_lookup: dict, records: dict | None, week: int) -> str:
+    """Two panels: title odds for every team still alive for the playoffs,
+    and last-place odds for every team that could land in the toilet bowl."""
+    if not odds:
+        return ""
+    rid_to_username = {v["roster_id"]: k for k, v in team_lookup.items()}
+
+    def ident(rid):
+        username = rid_to_username.get(rid)
+        info = team_lookup.get(username, {})
+        meta = " · ".join(x for x in ((records or {}).get(username, ""), _seed_range(odds[rid]["seeds"])) if x)
+        return info, info.get("nickname", username or "?"), meta
+
+    title_rows = []
+    for rid in sorted(odds, key=lambda r: (odds[r]["champ"], odds[r]["playoffs"]), reverse=True):
+        o = odds[rid]
+        if o["playoffs"] < 0.05:
+            continue
+        sub = (
+            f'Makes the final {_fmt(o["final"])}' if o["playoffs"] >= 99.95
+            else f'Makes playoffs {_fmt(o["playoffs"])}'
+        )
+        title_rows.append(_postseason_row(*ident(rid), o["champ"], sub))
+
+    last_rows = []
+    for rid in sorted(odds, key=lambda r: odds[r]["last"], reverse=True):
+        o = odds[rid]
+        if o["last"] < 0.05:
+            continue
+        last_rows.append(_postseason_row(*ident(rid), o["last"]))
+
+    return f"""
+    <section class="brief-section">
+      <h2 class="brief-title">Postseason Odds</h2>
+      <p class="odds-intro">With one week left, Sleeper already lists each team's exact routes into the playoffs. These are the odds for the rest of the way: winning the championship, and losing all three toilet bowl games to finish last. Based on {SIMULATIONS:,} simulations of week {week} and both brackets, using each team's 2026 scoring.</p>
+      <div class="post-panels">
+        <div class="post-panel post-panel-title">
+          <h3 class="post-panel-title-text">Win the championship</h3>
+          {"".join(title_rows)}
+        </div>
+        <div class="post-panel post-panel-last">
+          <h3 class="post-panel-title-text">Finish last</h3>
+          {"".join(last_rows)}
+        </div>
+      </div>
     </section>"""

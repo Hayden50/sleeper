@@ -47,6 +47,9 @@ CSS_VERSION = hashlib.sha256((SITE_DIR / "style.css").read_bytes()).hexdigest()[
 # the page. The preseason report has no completed week yet, so it's None.
 # If a week was skipped (e.g. no week 5 report), every week since the
 # previous report's results_week gets its own score brief.
+# playoff_odds shows each team's playoff/bye odds with a win vs. a loss;
+# postseason_odds (meant for the final regular-season week, once Sleeper
+# lists the exact playoff routes) shows title and last-place odds instead.
 # rivalry_week, when set, means matchup_week is rivalry week - an all-time
 # head-to-head brief for each rivalry is shown above the scores.
 REPORTS = [
@@ -152,6 +155,16 @@ REPORTS = [
         "matchup_label": "week 13",
         "results_week": 12,
         "playoff_odds": True,
+    },
+    {
+        "path": ROOT / "reports" / "week_13_report.txt",
+        "output": "week-13.html",
+        "nav_label": "Week 13",
+        "period_label": "Week 13",
+        "matchup_week": 14,
+        "matchup_label": "week 14",
+        "results_week": 13,
+        "postseason_odds": True,
     },
 ]
 
@@ -808,6 +821,13 @@ def main():
                 odds = playoff_odds.simulate(matchups_for, rosters, league, cfg["results_week"])
                 top_brief_html += playoff_odds.render_playoff_odds_section(
                     odds, team_lookup, opponents, records, cfg["matchup_week"],
+                )
+            if cfg.get("postseason_odds"):
+                import playoff_odds  # deferred: playoff_odds.py imports back from this module
+
+                post = playoff_odds.simulate_postseason(matchups_for, rosters, league, cfg["results_week"])
+                top_brief_html += playoff_odds.render_postseason_section(
+                    post, team_lookup, records, cfg["matchup_week"],
                 )
             for week in range(cfg["results_week"], prev_results_week, -1):
                 top_brief_html += render_score_brief_section(week, matchups_for(week), team_lookup)

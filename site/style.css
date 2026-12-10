@@ -1254,3 +1254,72 @@ table.stat-table {
 }
 
 .odds-more[open] summary { margin-bottom: 10px; }
+
+/* ------------------------- postseason odds brief ------------------------ */
+
+.post-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+}
+
+.post-panel {
+  --odds-color: var(--tier-champions);
+  padding: 10px 12px 4px;
+  background: var(--surface-raised);
+  border-top: 3px solid var(--odds-color);
+  border-radius: 4px;
+}
+
+.post-panel-last { --odds-color: var(--move-down); }
+
+.post-panel-title-text {
+  margin: 0 0 6px;
+  color: var(--odds-color);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.post-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.post-row-id {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.post-row-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.post-row-stat .odds-bar {
+  width: 100%;
+  margin: 4px 0 2px;
+}
+
+.post-row-pct {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.post-row-sub {
+  color: var(--text-faint);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
