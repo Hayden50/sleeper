@@ -50,6 +50,11 @@ CSS_VERSION = hashlib.sha256((SITE_DIR / "style.css").read_bytes()).hexdigest()[
 # playoff_odds shows each team's playoff/bye odds with a win vs. a loss;
 # postseason_odds (meant for the final regular-season week, once Sleeper
 # lists the exact playoff routes) shows title and last-place odds instead.
+# bracket_odds (once the regular season is over and the seeds are final)
+# shows round-by-round odds for both brackets, and season_review adds the
+# regular-season luck / schedule-swap / superlatives brief. all_time puts
+# every manager's combined regular-season record, all-play, PF and PA
+# (every season of the league) at the top of the page.
 # rivalry_week, when set, means matchup_week is rivalry week - an all-time
 # head-to-head brief for each rivalry is shown above the scores.
 REPORTS = [
@@ -166,6 +171,18 @@ REPORTS = [
         "results_week": 13,
         "postseason_odds": True,
     },
+    {
+        "path": ROOT / "reports" / "week_14_report.txt",
+        "output": "week-14.html",
+        "nav_label": "Week 14",
+        "period_label": "Week 14",
+        "matchup_week": 15,
+        "matchup_label": "week 15",
+        "results_week": 14,
+        "bracket_odds": True,
+        "season_review": True,
+        "all_time": True,
+    },
 ]
 
 # Sleeper usernames don't reveal the manager's first name (or vice versa) -
@@ -192,6 +209,7 @@ TIER_SLUGS = {
     "Champions": "champions",
     "Deep Playoff Runs": "deep-playoff-runs",
     "Solid Playoff Teams": "solid-playoff-teams",
+    "Solid Teams": "solid-playoff-teams",
     "Outside Looking In": "outside-looking-in",
     "Meh": "meh",
     "Future Dynasty / Rebuilders": "rebuilders",
@@ -809,6 +827,11 @@ def main():
                 matchups_for(week)
             records = compute_records(matchups_by_week, cfg["results_week"], team_lookup)
             ranked_first_names = [t["first_name"] for tier in tiers for t in tier["teams"]]
+            if cfg.get("all_time"):
+                import all_time  # deferred: all_time.py imports back from this module
+
+                history = all_time.compute(client, config, league, matchups_for, cfg["results_week"])
+                top_brief_html += all_time.render_section(history, team_lookup)
             if cfg.get("rivalry_week"):
                 import rivalry  # deferred: rivalry.py imports back from this module
 
@@ -829,11 +852,28 @@ def main():
                 top_brief_html += playoff_odds.render_postseason_section(
                     post, team_lookup, records, cfg["matchup_week"],
                 )
+            if cfg.get("bracket_odds"):
+                import playoff_odds  # deferred: playoff_odds.py imports back from this module
+
+                brackets = playoff_odds.simulate_brackets(matchups_for, rosters, league, cfg["results_week"])
+                top_brief_html += playoff_odds.render_bracket_section(
+                    brackets, team_lookup, records, cfg["matchup_week"],
+                )
             for week in range(cfg["results_week"], prev_results_week, -1):
                 top_brief_html += render_score_brief_section(week, matchups_for(week), team_lookup)
 
             injury_by_username = build_injury_brief(rosters, team_lookup, players)
             bottom_brief_html = render_injury_brief_section(injury_by_username, team_lookup, ranked_first_names)
+            if cfg.get("season_review"):
+                import season_review  # deferred: season_review.py imports back from this module
+
+                review = season_review.compute(matchups_for, league, cfg["results_week"], team_lookup, players)
+                standings = sorted(
+                    review["teams"],
+                    key=lambda r: (review["teams"][r]["wins"], review["teams"][r]["pf"]),
+                    reverse=True,
+                )
+                bottom_brief_html = season_review.render_section(review, team_lookup, standings) + bottom_brief_html
 
         html_out = render_page(
             tiers, team_lookup, opponents, roster_html_by_username,

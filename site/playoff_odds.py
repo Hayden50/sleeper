@@ -343,3 +343,180 @@ def render_postseason_section(odds: dict[int, dict], team_lookup: dict, records:
         </div>
       </div>
     </section>"""
+
+
+# --------------------------------------------------------------------------
+# Bracket odds: the regular season is over, so the seeds are final and only
+# the brackets are left to simulate. Same bracket rules as above (reseeding
+# winners bracket, losers-advance toilet bowl), round by round.
+
+
+def simulate_brackets(matchups_for, rosters: list[dict], league: dict, through_week: int) -> dict:
+    """{"teams": {roster_id: {...percents...}}, "finals": [((a, b), pct), ...],
+    "last_games": [((a, b), pct), ...]}.
+
+    Winners-bracket teams get "seed", "semis" (won round 1, or 100 for a
+    bye), "final" and "champ"; toilet-bowl teams get "toilet_seed", "lose_r1",
+    "last_game" (lost the first two) and "last"."""
+    playoff_teams = league["settings"]["playoff_teams"]
+    rids, wins, pf, mu, sd, schedule = _season_state(matchups_for, rosters, league, through_week)
+    if schedule or playoff_teams != 6 or len(rids) - playoff_teams != 8:
+        return {}  # only once the regular season is complete, 6 + 8 split
+
+    order = sorted(rids, key=lambda r: (wins[r], pf[r]), reverse=True)
+    seed = {r: pos + 1 for pos, r in enumerate(order)}
+    bracket, toilet = order[:playoff_teams], order[playoff_teams:][::-1]
+
+    rng = random.Random(SEED)
+    counts = {r: {} for r in rids}
+    finals, last_games = {}, {}
+
+    def bump(r, key):
+        counts[r][key] = counts[r].get(key, 0) + 1
+
+    for _ in range(SIMULATIONS):
+        s1, s2, s3, s4, s5, s6 = bracket
+        alive = sorted([_play(rng, mu, sd, s3, s6)[0], _play(rng, mu, sd, s4, s5)[0]], key=seed.get)
+        for r in alive:
+            bump(r, "semis")
+        f1 = _play(rng, mu, sd, s1, alive[1])[0]
+        f2 = _play(rng, mu, sd, s2, alive[0])[0]
+        for r in (f1, f2):
+            bump(r, "final")
+        pair = tuple(sorted((f1, f2), key=seed.get))
+        finals[pair] = finals.get(pair, 0) + 1
+        bump(_play(rng, mu, sd, f1, f2)[0], "champ")
+
+        tb, rnd = list(toilet), 0
+        while len(tb) > 1:
+            if len(tb) == 2:
+                pair = tuple(sorted(tb, key=lambda r: -seed[r]))
+                last_games[pair] = last_games.get(pair, 0) + 1
+            tb = [_play(rng, mu, sd, tb[i], tb[-1 - i])[1] for i in range(len(tb) // 2)]
+            tb.sort(key=lambda r: -seed[r])  # reseed: worst team stays toilet seed 1
+            rnd += 1
+            for r in tb:
+                bump(r, {1: "lose_r1", 2: "last_game", 3: "last"}[rnd])
+
+    def pct(n):
+        return 100 * n / SIMULATIONS
+
+    teams = {}
+    for r in bracket:
+        c = counts[r]
+        teams[r] = {
+            "seed": seed[r],
+            "semis": 100.0 if seed[r] <= BYE_SPOTS else pct(c.get("semis", 0)),
+            "final": pct(c.get("final", 0)),
+            "champ": pct(c.get("champ", 0)),
+        }
+    for i, r in enumerate(toilet):
+        c = counts[r]
+        teams[r] = {
+            "seed": seed[r],
+            "toilet_seed": i + 1,
+            "lose_r1": pct(c.get("lose_r1", 0)),
+            "last_game": pct(c.get("last_game", 0)),
+            "last": pct(c.get("last", 0)),
+        }
+    return {
+        "teams": teams,
+        "finals": sorted(((p, pct(n)) for p, n in finals.items()), key=lambda x: -x[1]),
+        "last_games": sorted(((p, pct(n)) for p, n in last_games.items()), key=lambda x: -x[1]),
+    }
+
+
+def _bracket_row(info: dict, nickname: str, meta: str, cells: list[tuple[str, float | None]], highlight: int) -> str:
+    """One team row: avatar + name, then a pct cell per round. `cells` is
+    [(label, pct or None for a bye)]; the cell at index `highlight` (the
+    headline number for that bracket) gets a bar."""
+    cell_html = []
+    for i, (label, p) in enumerate(cells):
+        if p is None:
+            value = '<span class="bracket-bye">BYE</span>'
+        else:
+            value = f'<span class="bracket-pct">{_fmt(p)}</span>'
+        bar = (
+            f'<div class="odds-bar"><span style="width:{max(0.0, min(100.0, p or 0)):.1f}%"></span></div>'
+            if i == highlight else ""
+        )
+        cls = "bracket-cell bracket-cell-main" if i == highlight else "bracket-cell"
+        cell_html.append(f'<div class="{cls}" data-label="{esc(label)}">{value}{bar}</div>')
+    return (
+        '<div class="bracket-row">'
+        f'{render_avatar(info.get("avatar_url"), nickname, "avatar-sm")}'
+        '<div class="post-row-id">'
+        f'<span class="odds-card-name">{esc(nickname)}</span>'
+        f'<span class="odds-card-meta">{esc(meta)}</span>'
+        '</div>'
+        f'{"".join(cell_html)}'
+        '</div>'
+    )
+
+
+def _bracket_head(labels: list[str]) -> str:
+    cells = "".join(f'<div class="bracket-cell bracket-head-cell">{esc(l)}</div>' for l in labels)
+    return f'<div class="bracket-row bracket-head"><div class="bracket-head-spacer"></div>{cells}</div>'
+
+
+def render_bracket_section(odds: dict, team_lookup: dict, records: dict | None, week: int) -> str:
+    """Two panels - the championship bracket and the toilet bowl - with
+    each team's odds of getting through every round, plus the most likely
+    title game and last-place game."""
+    if not odds:
+        return ""
+    rid_to_username = {v["roster_id"]: k for k, v in team_lookup.items()}
+    teams = odds["teams"]
+
+    def ident(rid):
+        username = rid_to_username.get(rid)
+        info = team_lookup.get(username, {})
+        return info, info.get("nickname", username or "?"), (records or {}).get(username, "")
+
+    def short(rid):
+        return ident(rid)[1]
+
+    title_rows, toilet_rows = [], []
+    for rid in sorted((r for r in teams if "champ" in teams[r]), key=lambda r: teams[r]["seed"]):
+        o = teams[rid]
+        info, nickname, record = ident(rid)
+        meta = " · ".join(x for x in (f'{o["seed"]} seed', record) if x)
+        semis = None if o["seed"] <= BYE_SPOTS else o["semis"]
+        title_rows.append(_bracket_row(
+            info, nickname, meta,
+            [(f"Week {week}", semis), ("Final", o["final"]), ("Champion", o["champ"])], 2,
+        ))
+    for rid in sorted((r for r in teams if "last" in teams[r]), key=lambda r: teams[r]["toilet_seed"]):
+        o = teams[rid]
+        info, nickname, record = ident(rid)
+        meta = " · ".join(x for x in (f'Toilet seed {o["toilet_seed"]}', record) if x)
+        toilet_rows.append(_bracket_row(
+            info, nickname, meta,
+            [(f"Lose wk {week}", o["lose_r1"]), ("Last-place game", o["last_game"]), ("Finish last", o["last"])], 2,
+        ))
+
+    def pair_note(label, pairs):
+        if not pairs:
+            return ""
+        (a, b), p = pairs[0]
+        return f'<p class="bracket-note"><strong>{label}:</strong> {esc(short(a))} vs {esc(short(b))} ({_fmt(p)})</p>'
+
+    return f"""
+    <section class="brief-section">
+      <h2 class="brief-title">Bracket Odds</h2>
+      <p class="odds-intro">The seeds are set, so all that's left is the brackets. These are each team's odds of getting through every round: winning the title, or losing all three toilet bowl games to finish last (in the toilet bowl, the loser advances). Based on {SIMULATIONS:,} simulations of both brackets using each team's 2026 scoring.</p>
+      <div class="post-panels">
+        <div class="post-panel post-panel-title">
+          <h3 class="post-panel-title-text">Championship bracket</h3>
+          {_bracket_head([f"Week {week}", "Final", "Title"])}
+          {"".join(title_rows)}
+          {pair_note("Most likely final", odds["finals"])}
+        </div>
+        <div class="post-panel post-panel-last">
+          <h3 class="post-panel-title-text">Toilet bowl</h3>
+          {_bracket_head([f"Lose wk {week}", "Last game", "Last"])}
+          {"".join(toilet_rows)}
+          {pair_note("Most likely last-place game", odds["last_games"])}
+        </div>
+      </div>
+    </section>"""

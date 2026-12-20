@@ -1323,3 +1323,251 @@ table.stat-table {
   font-size: 0.7rem;
   white-space: nowrap;
 }
+
+/* --------------------------- bracket odds brief -------------------------- */
+
+.bracket-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.bracket-head {
+  padding: 2px 0 4px;
+  border-top: none;
+}
+
+.bracket-head-spacer { flex: 1; }
+
+.bracket-cell {
+  width: 58px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.bracket-cell-main { width: 72px; }
+
+.bracket-head-cell {
+  color: var(--text-faint);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.bracket-head .bracket-head-cell:last-child { width: 72px; }
+
+.bracket-pct {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+}
+
+.bracket-cell-main .bracket-pct {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bracket-cell-main .odds-bar { margin: 4px 0 0; }
+
+.bracket-bye {
+  color: var(--text-faint);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.bracket-note {
+  margin: 0;
+  padding: 8px 0 6px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-faint);
+  font-size: 0.78rem;
+}
+
+.bracket-note strong { color: var(--text-dim); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .bracket-cell { width: 46px; }
+  .bracket-cell-main, .bracket-head .bracket-head-cell:last-child { width: 60px; }
+  .bracket-head-cell { font-size: 0.58rem; white-space: normal; }
+}
+
+/* ------------------------ regular season in review ----------------------- */
+
+.review-subtitle {
+  margin: 24px 0 12px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.review-subtitle:first-of-type { margin-top: 0; }
+
+.review-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.review-table,
+.swap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-table th,
+.swap-table th {
+  color: var(--text-faint);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.review-table th { padding: 4px 8px 6px; text-align: right; }
+.review-table th:first-child { text-align: left; }
+
+.review-table td {
+  padding: 6px 8px;
+  border-top: 1px solid var(--border-soft);
+  text-align: right;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.review-team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left !important;
+  color: var(--text) !important;
+  font-weight: 600;
+}
+
+.luck-pos { color: var(--move-up) !important; font-weight: 600; }
+.luck-neg { color: var(--move-down) !important; font-weight: 600; }
+
+.swap-table { min-width: 640px; }
+
+.swap-table thead th { padding: 4px 2px 6px; }
+
+.swap-col {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: left;
+  height: 64px;
+}
+
+.swap-corner {
+  text-align: left;
+  vertical-align: bottom;
+  font-size: 0.6rem !important;
+}
+
+.swap-row {
+  padding: 0 8px 0 0;
+  text-align: left;
+  color: var(--text-dim) !important;
+  font-size: 0.75rem !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.swap-cell {
+  padding: 5px 0;
+  text-align: center;
+  color: var(--text);
+  font-family: var(--font-display);
+  border: 1px solid var(--bg);
+  background: color-mix(in srgb, var(--accent) calc(var(--heat) * 85%), var(--surface-raised));
+}
+
+.swap-own {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+  font-weight: 700;
+}
+
+.swap-sum-head {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: left;
+  color: var(--text-dim) !important;
+}
+
+.swap-sum {
+  padding-left: 8px;
+  text-align: center;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.superlative-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.superlative {
+  padding: 10px 12px;
+  background: var(--surface-raised);
+  border-radius: 4px;
+}
+
+.superlative-label {
+  color: var(--text-faint);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.superlative-value {
+  margin: 2px 0 6px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.superlative-team {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.superlative-detail {
+  margin-top: 4px;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+/* ------------------------- all-time regular season ----------------------- */
+
+.all-time-table td:first-child,
+.all-time-table th:first-child { text-align: left; color: var(--text-faint); width: 1.5em; }
+
+.all-time-nick {
+  display: block;
+  color: var(--text-faint);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+.all-time-max { color: var(--accent) !important; font-weight: 600; }
