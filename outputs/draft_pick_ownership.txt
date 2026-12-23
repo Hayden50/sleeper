@@ -1,68 +1,84 @@
 FUTURE DRAFT PICK OWNERSHIP (reference / fact-checking only - not a ranking input)
-Seasons: 2027, 2028  |  Rounds per draft: 4
+Seasons: 2027, 2028, 2029  |  Rounds per draft: 4
 
 CharMcNabb
-  2027: 2 (from scottwilliamson2152), 4, 4 (from scottwilliamson2152)
-  2028: 1, 2, 3, 4
+  2027: 2 (from scottwilliamson2152), 2 (from FredJHCJ09), 3 (from Theowgs10), 4, 4 (from scottwilliamson2152)
+  2028: 1, 2, 2 (from scottwilliamson2152), 3, 4
+  2029: 1, 2, 2 (from FredJHCJ09), 3, 4
   traded away: 2027 rd1 -> dhunt2001; 2027 rd2 -> dhunt2001; 2027 rd3 -> dhunt2001
 
 FredJHCJ09
-  2027: 1, 2, 3 (from Jsiegel1120), 3, 4
+  2027: 3, 4
   2028: 1, 3, 4
-  traded away: 2028 rd2 -> nathanmedley2153
+  2029: 1, 3, 4
+  traded away: 2027 rd1 -> nathanmedley2153; 2027 rd2 -> CharMcNabb; 2028 rd2 -> nathanmedley2153; 2029 rd2 -> CharMcNabb
 
 HaydenR50
-  2027: 2, 3, 4
+  2027: 2
   2028: 1 (from Jsiegel1120), 1, 2, 3, 4
-  traded away: 2027 rd1 -> jessegeorge21
+  2029: 1, 2, 3, 4
+  traded away: 2027 rd1 -> jessegeorge21; 2027 rd3 -> scottwilliamson2152; 2027 rd4 -> scottwilliamson2152
 
 Jsiegel1120
-  2027: 2, 3 (from nathanmedley2153), 3 (from dhunt2001), 4
-  2028: 1 (from nathanmedley2153), 2, 3, 4, 4 (from dhunt2001)
-  traded away: 2027 rd1 -> dhunt2001; 2027 rd3 -> FredJHCJ09; 2028 rd1 -> HaydenR50
+  2027: 2, 3 (from dhunt2001), 4
+  2028: 1 (from nathanmedley2153), 2, 3, 4 (from dhunt2001)
+  2029: 1, 2, 3, 4
+  traded away: 2027 rd1 -> dhunt2001; 2027 rd3 -> nathanmedley2153; 2028 rd1 -> HaydenR50; 2028 rd4 -> nathanmedley2153
 
 Theowgs10
-  2027: 3, 4, 4 (from dhunt2001)
+  2027: 4, 4 (from dhunt2001)
   2028: 1, 3, 4
-  traded away: 2027 rd1 -> jessegeorge21; 2027 rd2 -> dhunt2001; 2028 rd2 -> dhunt2001
+  2029: 1, 2, 3, 4
+  traded away: 2027 rd1 -> jessegeorge21; 2027 rd2 -> dhunt2001; 2027 rd3 -> CharMcNabb; 2028 rd2 -> dhunt2001
 
 chandlerpittman
   2027: 1, 2, 3, 4
-  2028: 1, 2, 3, 4
+  2028: 1, 2, 3, 3 (from cjyarbrough), 4
+  2029: 1, 2, 3, 4
 
 cjyarbrough
-  2027: 1, 2, 3, 4
-  2028: 1, 2, 3, 4
+  2027: 2 (from mwalter05), 2, 3, 4
+  2028: 1, 2, 4
+  2029: 1, 2, 3, 4
+  traded away: 2027 rd1 -> mwalter05; 2028 rd3 -> chandlerpittman
 
 currancmm
   2027: 1, 2, 3, 4
   2028: 1, 2, 3, 4
+  2029: 1, 2, 3, 4
 
 dhunt2001
   2027: 1 (from Jsiegel1120), 1 (from CharMcNabb), 1 (from jlgreen), 1, 2 (from CharMcNabb), 2 (from Theowgs10), 2, 3 (from CharMcNabb)
   2028: 1, 2 (from jlgreen), 2 (from Theowgs10), 2, 3
+  2029: 1, 2, 3, 4
   traded away: 2027 rd3 -> Jsiegel1120; 2027 rd4 -> Theowgs10; 2028 rd4 -> Jsiegel1120
 
 jessegeorge21
   2027: 1 (from HaydenR50), 1, 1 (from nathanmedley2153), 1 (from Theowgs10), 2, 3, 4
   2028: 1, 2, 3, 4
+  2029: 1, 2, 3, 4
 
 jlgreen
   2027: 3, 4
   2028: 1, 3, 4
+  2029: 1, 2, 3, 4
   traded away: 2027 rd1 -> dhunt2001; 2027 rd2 -> nathanmedley2153; 2028 rd2 -> dhunt2001
 
 mwalter05
-  2027: 1 (from scottwilliamson2152), 1, 2, 3, 4
+  2027: 1 (from scottwilliamson2152), 1, 1 (from cjyarbrough), 3, 4
   2028: 1 (from scottwilliamson2152), 1, 2, 3, 4
+  2029: 1, 2, 3, 4
+  traded away: 2027 rd2 -> cjyarbrough
 
 nathanmedley2153
-  2027: 2 (from jlgreen), 2, 4
-  2028: 2, 2 (from FredJHCJ09), 3, 4
-  traded away: 2027 rd1 -> jessegeorge21; 2027 rd3 -> Jsiegel1120; 2028 rd1 -> Jsiegel1120
+  2027: 1 (from FredJHCJ09), 2 (from jlgreen), 2, 3 (from Jsiegel1120), 3, 4
+  2028: 2, 2 (from FredJHCJ09), 3, 4 (from Jsiegel1120), 4
+  2029: 1, 2, 3, 4
+  traded away: 2027 rd1 -> jessegeorge21; 2028 rd1 -> Jsiegel1120
 
 scottwilliamson2152
-  2027: 3
-  2028: 2, 3, 4
-  traded away: 2027 rd1 -> mwalter05; 2027 rd2 -> CharMcNabb; 2027 rd4 -> CharMcNabb; 2028 rd1 -> mwalter05
+  2027: 3 (from HaydenR50), 3, 4 (from HaydenR50)
+  2028: 3, 4
+  2029: 1, 2, 3, 4
+  traded away: 2027 rd1 -> mwalter05; 2027 rd2 -> CharMcNabb; 2027 rd4 -> CharMcNabb; 2028 rd1 -> mwalter05; 2028 rd2 -> CharMcNabb
 

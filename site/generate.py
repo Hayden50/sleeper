@@ -55,6 +55,8 @@ CSS_VERSION = hashlib.sha256((SITE_DIR / "style.css").read_bytes()).hexdigest()[
 # regular-season luck / schedule-swap / superlatives brief. all_time puts
 # every manager's combined regular-season record, all-play, PF and PA
 # (every season of the league) at the top of the page.
+# draft_order shows next season's first round: which slots are locked and
+# who holds each pick.
 # rivalry_week, when set, means matchup_week is rivalry week - an all-time
 # head-to-head brief for each rivalry is shown above the scores.
 REPORTS = [
@@ -182,6 +184,16 @@ REPORTS = [
         "bracket_odds": True,
         "season_review": True,
         "all_time": True,
+    },
+    {
+        "path": ROOT / "reports" / "week_15_report.txt",
+        "output": "week-15.html",
+        "nav_label": "Week 15",
+        "period_label": "Week 15",
+        "matchup_week": 16,
+        "matchup_label": "week 16",
+        "results_week": 15,
+        "draft_order": True,
     },
 ]
 
@@ -522,7 +534,9 @@ def render_score_brief(matchups: list[dict], team_lookup: dict) -> str:
     for m in matchups:
         by_matchup.setdefault(m["matchup_id"], []).append(m)
 
-    games = [entries for entries in by_matchup.values() if len(entries) == 2]
+    # Playoff byes come back with matchup_id None, so two bye teams would
+    # otherwise look like they played each other.
+    games = [entries for mid, entries in by_matchup.items() if mid is not None and len(entries) == 2]
     games.sort(key=lambda g: max(g[0].get("points") or 0, g[1].get("points") or 0), reverse=True)
 
     rows = []
@@ -832,6 +846,11 @@ def main():
 
                 history = all_time.compute(client, config, league, matchups_for, cfg["results_week"])
                 top_brief_html += all_time.render_section(history, team_lookup)
+            if cfg.get("draft_order"):
+                import draft_order  # deferred: draft_order.py imports back from this module
+
+                draft = draft_order.compute(client, matchups_for, rosters, league)
+                top_brief_html += draft_order.render_section(draft, team_lookup)
             if cfg.get("rivalry_week"):
                 import rivalry  # deferred: rivalry.py imports back from this module
 
@@ -875,13 +894,24 @@ def main():
                 )
                 bottom_brief_html = season_review.render_section(review, team_lookup, standings) + bottom_brief_html
 
+        # Once teams start dropping out of the report (eliminated from both
+        # brackets), compare against where the remaining teams ranked among
+        # themselves last week, so nobody "moves up" just because teams
+        # above them were left out.
+        present = set(ranks_by_first_name(tiers))
+        if prev_ranks and present < set(prev_ranks):
+            kept = sorted((n for n in prev_ranks if n in present), key=prev_ranks.get)
+            movement_ranks = {n: i + 1 for i, n in enumerate(kept)}
+        else:
+            movement_ranks = prev_ranks
+
         html_out = render_page(
             tiers, team_lookup, opponents, roster_html_by_username,
             league_name=league_name,
             period_label=cfg["period_label"],
             season=season,
             matchup_label=cfg["matchup_label"],
-            prev_ranks=prev_ranks,
+            prev_ranks=movement_ranks,
             current_output=cfg["output"],
             records=records,
             top_brief_html=top_brief_html,

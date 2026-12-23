@@ -1571,3 +1571,128 @@ table.stat-table {
 }
 
 .all-time-max { color: var(--accent) !important; font-weight: 600; }
+
+/* ------------------------ next year's first round ------------------------ */
+
+.draft-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.draft-tally-item {
+  --owner-color: var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  background: var(--surface-raised);
+  border: 1px solid var(--owner-color);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.draft-tally-hoard { color: var(--text); }
+
+.draft-tally-count {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--owner-color);
+}
+
+.draft-tally-item:not(.draft-tally-hoard) .draft-tally-count { color: var(--text-dim); }
+
+.draft-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.draft-slot {
+  --owner-color: var(--border);
+  padding: 10px 12px;
+  background: var(--surface-raised);
+  border-top: 3px solid var(--owner-color);
+  border-radius: 4px;
+  min-width: 0;
+}
+
+.draft-slot-open {
+  border-top-style: dashed;
+  border-top-color: var(--text-faint);
+}
+
+.draft-slot-open { grid-column: 1 / -1; }
+
+.draft-slot-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.draft-slot-pick {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.draft-slot-label {
+  color: var(--text-faint);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.draft-slot-locked .draft-slot-label { color: var(--move-up); }
+
+.draft-slot-holders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 6px 12px;
+}
+
+.draft-pick-holder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.draft-slot-open .draft-pick-holder-hoard {
+  padding-left: 8px;
+  border-left: 3px solid var(--owner-color);
+}
+
+.draft-pick-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.draft-pick-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.draft-pick-via {
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .draft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
